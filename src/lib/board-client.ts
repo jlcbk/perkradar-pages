@@ -13,9 +13,9 @@ export class AuthExpiredError extends Error {
 
 const STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-// GitHub Actions free public cron queues commonly experience multi-hour delays; avoid false alarms under 8h.
-const STALE_WINDOW_MS = (STATIC_EXPORT ? 8 : 2.5) * 3_600_000;
-const SEVERE_WINDOW_MS = (STATIC_EXPORT ? 12 : 4) * 3_600_000;
+// GitHub Actions free public cron queues commonly run 2-3 times/day (8-15h gaps); only alert if stalled >24h.
+const STALE_WINDOW_MS = (STATIC_EXPORT ? 24 : 2.5) * 3_600_000;
+const SEVERE_WINDOW_MS = (STATIC_EXPORT ? 36 : 4) * 3_600_000;
 
 export async function readBoard(signal: AbortSignal): Promise<BoardState> {
   if (STATIC_EXPORT) {
